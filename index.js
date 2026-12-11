@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const methodOverride = require("method-override");
 const mongoose = require("mongoose");
+const Chat = require("./model/Chat");
 
 const port = 8000;
 
@@ -25,6 +26,20 @@ main()
 async function main(){
     await mongoose.connect("mongodb://127.0.0.1:27017/pr1");
 };
+
+let chat1 = new Chat({
+    from:"Rohan",
+    to:"neha",
+    msg:"lagaan work is done",
+    created_at:new Date()
+    
+});
+
+chat1.save()
+.then((res)=>{
+    console.log(res);
+});
+
 
 app.get("/", (req,res)=>{
     res.send("<h1>App is working</h1>");
