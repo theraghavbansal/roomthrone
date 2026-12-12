@@ -2,7 +2,7 @@ const express = require("express");
 const path = require("path");
 const methodOverride = require("method-override");
 const mongoose = require("mongoose");
-const Chat = require("./model/Chat");
+const Chat = require("./models/chat");
 
 const port = 8000;
 
