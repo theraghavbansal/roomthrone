@@ -10,9 +10,10 @@ const app = express();
 
 app.use(express.urlencoded({extended:true}));
 app.set("view engine" , "ejs");
-app.set("views", path.join(__dirname , "/views"));
+app.set("views", path.join(__dirname , "views"));
 app.use(methodOverride("_method"));
-app.use(express.static(path.join(__dirname, "/public")));
+app.use(express.static(path.join(__dirname, "public")));
+
 
 main()
 .then((res)=>{
@@ -27,22 +28,47 @@ async function main(){
     await mongoose.connect("mongodb://127.0.0.1:27017/pr1");
 };
 
-let chat1 = new Chat({
-    from:"Rohan",
-    to:"neha",
-    msg:"lagaan work is done",
-    created_at:new Date()
+// let chat1 = new Chat({
+//     from:"Rohan",
+//     to:"neha",
+//     msg:"lagaan work is done",
+//     created_at:new Date()
     
-});
+// });
 
-chat1.save()
-.then((res)=>{
-    console.log(res);
-});
+// chat1.save()
+// .then((res)=>{
+//     console.log(res);
+// });
+
+//INDEX ROUTE
+
+app.get("/chats", async (req,res)=>{
+    let chats = await Chat.find();
+    
+    res.render("index.ejs", {chats});
+})
 
 
 app.get("/", (req,res)=>{
     res.send("<h1>App is working</h1>");
+})
+
+//Create Route
+app.get("/chats/new", (req,res)=>{
+    res.render("new.ejs");
+});
+
+app.post("/chats", (req,res)=>{
+    let {from , msg, to} = req.body;
+    Chat.insertOne({
+        from: req.body.from,
+        to: req.body.to,
+        msg : req.body.msg,
+        created_at:Date()
+    });
+    
+    res.redirect("/chats");
 })
 
 
