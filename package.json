@@ -2,11 +2,12 @@
   "name": "mongodb_backend",
   "version": "1.0.0",
   "description": "a practice for using mongodb with express and creating crud operations.",
-  "license": "ISC",
+  "license": "MIT",
   "author": "Raghav Bansal",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "npm run dev"
   },
   "dependencies": {
