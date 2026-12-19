@@ -14,9 +14,14 @@
             <p><i>from:<%= chat.from %></i></p>
            <div class="msg">
             <p><%= chat.msg%></p>
+            <form method="GET" action=" /chats/<%= chat._id %>/edit">
+                <button>Edit chat</button>
+            </form>
            </div>
             <p><i>Recieved By : <%= chat.to%></i></p>
             <hr>
+            <p><%= chat.created_at.toString().split(" ")[4] %></p><br/>
+            <p><%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %></p><br/>
         </div>
        
         </div>
