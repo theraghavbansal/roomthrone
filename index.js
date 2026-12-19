@@ -51,7 +51,7 @@ app.get("/chats", async (req,res)=>{
 
 
 app.get("/", (req,res)=>{
-    res.send("<h1>App is working</h1>");
+    res.redirect("/chats");
 })
 
 //Create Route
@@ -85,10 +85,17 @@ app.put("/chats/:id", async(req,res)=>{
     let {newMsg} = req.body;
 
     let updatedChat =  await Chat.findByIdAndUpdate(id ,{msg:newMsg} , {runValidators: true}, {new:true});
-    console.log(updatedChat);
     res.redirect("/chats");
 
-})
+});
+
+//DELETE ROUTE
+
+app.delete("/chats/:id/delete", async(req,res)=>{
+    let {id} = req.params;
+   await Chat.findByIdAndDelete(id, {runValidators:true});
+    res.redirect("/chats");
+});
 
 app.listen(port, ()=>{
     console.log(`app is live on${port}`);
